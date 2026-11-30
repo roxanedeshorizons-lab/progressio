@@ -486,18 +486,6 @@ body{font-family:system-ui,-apple-system,sans-serif;background:#f5f4f0;color:#1a
   </div>
 </div>
 
-<!-- BIBLIOTHÈQUE -->
-<div id="s-biblio" class="screen">
-  <div style="padding:1rem 0 2rem;">
-    <div class="page-header">
-      <h2>Bibliothèque</h2>
-      <button class="back-btn" onclick="show('s-ortho');loadOrtho();">← Retour</button>
-    </div>
-    <div class="biblio-tabs" id="biblio-tabs"></div>
-    <div id="biblio-content"><div class="loading">Chargement...</div></div>
-  </div>
-</div>
-
 <!-- ÉDITEUR EXERCICES -->
 <div id="s-edit" class="screen">
   <div style="padding:1rem 0 2rem;">
@@ -507,85 +495,97 @@ body{font-family:system-ui,-apple-system,sans-serif;background:#f5f4f0;color:#1a
     </div>
     <div id="edit-subtitle" style="display:none;font-size:12px;color:#9b9b96;margin-top:-12px;margin-bottom:16px;font-style:italic;"></div>
 
-    <!-- ONGLETS TYPES -->
+    <!-- ONGLETS DU PROGRAMME -->
     <div style="display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap;">
-      <button class="edit-tab active" id="tab-myo" onclick="switchEditTab('myo')">💪 Myofonctionnel</button>
-      <button class="edit-tab" id="tab-lecture" onclick="switchEditTab('lecture')">📖 Lecture</button>
-      <button class="edit-tab" id="tab-phonologie" onclick="switchEditTab('phonologie')">🗣️ Conscience phonologique</button>
-      <button class="edit-tab" id="tab-epell" onclick="switchEditTab('epell')">⌨️ Épellation</button>
+      <button class="edit-tab active" id="programme-tab-actuels" onclick="switchProgrammeTab('actuels')">Exercices actuels</button>
+      <button class="edit-tab" id="programme-tab-enregistres" onclick="switchProgrammeTab('enregistres')">Enregistrés</button>
+      <button class="edit-tab" id="programme-tab-laboratoire" onclick="switchProgrammeTab('laboratoire')">🔬 Laboratoire</button>
+      <button class="edit-tab" id="programme-tab-bibliotheque" onclick="switchProgrammeTab('bibliotheque')">📚 Bibliothèque</button>
     </div>
 
-    <!-- SECTION MYO -->
-    <div id="edit-section-myo">
-      <div class="field-row" style="margin-bottom:16px;">
-        <label style="font-size:11px;color:#9b9b96;font-weight:600;text-transform:uppercase;letter-spacing:0.04em;">Exercices obligatoires par jour</label>
-        <input type="number" id="edit-exos-par-jour" min="1" max="20" value="3" style="width:80px;font-size:14px;padding:7px 10px;border:1px solid #d0cfc8;border-radius:8px;outline:none;" />
-      </div>
-      <div id="edit-exos-list"></div>
-    </div>
-
-    <!-- SECTION LECTURE -->
-    <div id="edit-section-lecture" style="display:none;">
-      <div class="field-row" style="margin-bottom:12px;">
-        <label style="font-size:11px;color:#9b9b96;font-weight:600;text-transform:uppercase;letter-spacing:0.04em;">Mots par jour</label>
-        <input type="number" id="edit-lect-nb" min="1" max="20" value="5" style="width:80px;font-size:14px;padding:7px 10px;border:1px solid #d0cfc8;border-radius:8px;outline:none;" />
-      </div>
-      <div class="field-row">
-        <label style="font-size:11px;color:#9b9b96;font-weight:600;text-transform:uppercase;letter-spacing:0.04em;">Liste de mots (un mot par ligne)</label>
-        <textarea id="edit-lect-mots" style="width:100%;min-height:200px;font-size:14px;padding:10px;border:1px solid #d0cfc8;border-radius:8px;outline:none;font-family:inherit;margin-top:4px;line-height:1.8;" placeholder="bateau&#10;gâteau&#10;chapeau&#10;manteau&#10;..."></textarea>
-      </div>
-    </div>
-
-    <!-- SECTION CONSCIENCE PHONOLOGIQUE -->
-    <div id="edit-section-phonologie" style="display:none;">
-      <div class="exo-editor">
-        <div class="exo-editor-header">
-          <span class="exo-editor-num">Exercice 1</span>
-          <label class="btn-sm" style="display:flex;align-items:center;gap:6px;">
-            <input type="checkbox" id="edit-articulation-enabled" style="accent-color:#1D9E75;">
-            Activer
-          </label>
+    <div id="programme-panel-actuels">
+      <div id="programme-actuels-myo-slot">
+        <div id="edit-section-myo">
+          <div class="field-row" style="margin-bottom:16px;">
+            <label style="font-size:11px;color:#9b9b96;font-weight:600;text-transform:uppercase;letter-spacing:0.04em;">Exercices obligatoires par jour</label>
+            <input type="number" id="edit-exos-par-jour" min="1" max="20" value="3" style="width:80px;font-size:14px;padding:7px 10px;border:1px solid #d0cfc8;border-radius:8px;outline:none;" />
+          </div>
+          <div id="edit-exos-list"></div>
         </div>
-        <div class="biblio-exo-name">Lieux d’articulation – Coarticulation</div>
-        <div class="biblio-exo-how" style="margin-top:6px;">5 syllabes aléatoires par session, jusqu’à 3 sessions par jour. Le patient identifie le lieu d’articulation des deux sons et s’auto-évalue à la fin.</div>
-      </div>
-      <div id="edit-articulation-status" role="status" style="font-size:12px;color:#C0392B;margin-top:8px;"></div>
-    </div>
-
-    <!-- SECTION ÉPELLATION -->
-    <div id="edit-section-epell" style="display:none;">
-      <p style="font-size:13px;color:#6b6b66;margin-bottom:16px;line-height:1.5;">Le patient voit le mot lettre par lettre, tape sur le clavier physique, puis identifie le bon pictogramme ARASAAC parmi 3 propositions.</p>
-      <div class="field-row" style="margin-bottom:16px;">
-        <label style="font-size:11px;color:#9b9b96;font-weight:600;text-transform:uppercase;letter-spacing:0.04em;">Mots par session</label>
-        <input type="number" id="edit-epell-nb" min="1" max="20" value="5" style="width:80px;font-size:14px;padding:7px 10px;border:1px solid #d0cfc8;border-radius:8px;outline:none;" />
-      </div>
-      <div class="field-row" style="margin-bottom:12px;">
-        <label style="font-size:11px;color:#9b9b96;font-weight:600;text-transform:uppercase;letter-spacing:0.04em;">Filtrer par catégorie</label>
-        <div id="epell-cat-filter" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;"></div>
-      </div>
-      <div style="margin-bottom:12px;">
-        <label style="font-size:11px;color:#9b9b96;font-weight:600;text-transform:uppercase;letter-spacing:0.04em;">Mots sélectionnés pour ce patient</label>
-        <div style="font-size:12px;color:#6b6b66;margin-top:4px;margin-bottom:8px;">Cliquez sur les mots de la banque pour les ajouter / retirer. Les mots sélectionnés apparaissent en vert.</div>
-        <div id="epell-selected-count" style="font-size:13px;font-weight:600;color:#1D9E75;margin-bottom:10px;"></div>
-        <div id="epell-word-bank" style="display:flex;flex-wrap:wrap;gap:6px;max-height:320px;overflow-y:auto;padding:8px;background:#f9f9f6;border-radius:10px;border:1px solid #e0dfd8;"></div>
       </div>
     </div>
 
-    <div style="border-top:1px solid #e0dfd8;">
-      <h3 style="font-size:15px;font-weight:700;margin:24px 0 10px;">Exercices enregistrés</h3>
+    <div id="programme-panel-enregistres" style="display:none;">
       <div id="edit-saved-list">Aucun exercice enregistré pour ce patient.</div>
     </div>
 
-    <div style="border-top:1px solid #e0dfd8;">
-      <h3 style="font-size:15px;font-weight:700;margin:24px 0 8px;">🔬 Laboratoire</h3>
-      <p style="font-size:13px;color:#6b6b66;margin:0 0 10px;">Créer un exercice sur mesure pour ce patient</p>
-      <button class="add-exo-btn" onclick="addExoEditor()">+ Ajouter un exercice</button>
+    <div id="programme-panel-laboratoire" style="display:none;">
+      <p style="font-size:13px;color:#6b6b66;margin:0 0 10px;">Créer un exercice sur mesure</p>
+      <button class="add-exo-btn" onclick="addExoEditor();switchProgrammeTab('actuels')">+ Ajouter un exercice</button>
     </div>
 
-    <div style="border-top:1px solid #e0dfd8;">
-      <h3 style="font-size:15px;font-weight:700;margin:24px 0 8px;">📚 Bibliothèque</h3>
+    <div id="programme-panel-bibliotheque" style="display:none;">
       <p style="font-size:13px;color:#6b6b66;margin:0 0 10px;">Des exercices faits par la communauté à copier et modifier pour vos patients</p>
-      <div id="edit-biblio-placeholder">Bibliothèque à venir</div>
+      <div class="biblio-tabs" id="biblio-tabs"></div>
+      <div id="biblio-content"><div class="loading">Chargement...</div></div>
+
+      <!-- SOUS-ONGLETS TYPES -->
+      <div style="display:flex;gap:8px;margin:20px 0;flex-wrap:wrap;">
+        <button class="edit-tab active" id="tab-myo" onclick="switchEditTab('myo')">💪 Myofonctionnel</button>
+        <button class="edit-tab" id="tab-lecture" onclick="switchEditTab('lecture')">📖 Lecture</button>
+        <button class="edit-tab" id="tab-phonologie" onclick="switchEditTab('phonologie')">🗣️ Conscience phonologique</button>
+        <button class="edit-tab" id="tab-epell" onclick="switchEditTab('epell')">⌨️ Épellation</button>
+      </div>
+
+      <div id="programme-biblio-myo-slot"></div>
+
+      <!-- SECTION LECTURE -->
+      <div id="edit-section-lecture" style="display:none;">
+        <div class="field-row" style="margin-bottom:12px;">
+          <label style="font-size:11px;color:#9b9b96;font-weight:600;text-transform:uppercase;letter-spacing:0.04em;">Mots par jour</label>
+          <input type="number" id="edit-lect-nb" min="1" max="20" value="5" style="width:80px;font-size:14px;padding:7px 10px;border:1px solid #d0cfc8;border-radius:8px;outline:none;" />
+        </div>
+        <div class="field-row">
+          <label style="font-size:11px;color:#9b9b96;font-weight:600;text-transform:uppercase;letter-spacing:0.04em;">Liste de mots (un mot par ligne)</label>
+          <textarea id="edit-lect-mots" style="width:100%;min-height:200px;font-size:14px;padding:10px;border:1px solid #d0cfc8;border-radius:8px;outline:none;font-family:inherit;margin-top:4px;line-height:1.8;" placeholder="bateau&#10;gâteau&#10;chapeau&#10;manteau&#10;..."></textarea>
+        </div>
+      </div>
+
+      <!-- SECTION CONSCIENCE PHONOLOGIQUE -->
+      <div id="edit-section-phonologie" style="display:none;">
+        <div class="exo-editor">
+          <div class="exo-editor-header">
+            <span class="exo-editor-num">Exercice 1</span>
+            <label class="btn-sm" style="display:flex;align-items:center;gap:6px;">
+              <input type="checkbox" id="edit-articulation-enabled" style="accent-color:#1D9E75;">
+              Activer
+            </label>
+          </div>
+          <div class="biblio-exo-name">Lieux d’articulation – Coarticulation</div>
+          <div class="biblio-exo-how" style="margin-top:6px;">5 syllabes aléatoires par session, jusqu’à 3 sessions par jour. Le patient identifie le lieu d’articulation des deux sons et s’auto-évalue à la fin.</div>
+        </div>
+        <div id="edit-articulation-status" role="status" style="font-size:12px;color:#C0392B;margin-top:8px;"></div>
+      </div>
+
+      <!-- SECTION ÉPELLATION -->
+      <div id="edit-section-epell" style="display:none;">
+        <p style="font-size:13px;color:#6b6b66;margin-bottom:16px;line-height:1.5;">Le patient voit le mot lettre par lettre, tape sur le clavier physique, puis identifie le bon pictogramme ARASAAC parmi 3 propositions.</p>
+        <div class="field-row" style="margin-bottom:16px;">
+          <label style="font-size:11px;color:#9b9b96;font-weight:600;text-transform:uppercase;letter-spacing:0.04em;">Mots par session</label>
+          <input type="number" id="edit-epell-nb" min="1" max="20" value="5" style="width:80px;font-size:14px;padding:7px 10px;border:1px solid #d0cfc8;border-radius:8px;outline:none;" />
+        </div>
+        <div class="field-row" style="margin-bottom:12px;">
+          <label style="font-size:11px;color:#9b9b96;font-weight:600;text-transform:uppercase;letter-spacing:0.04em;">Filtrer par catégorie</label>
+          <div id="epell-cat-filter" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;"></div>
+        </div>
+        <div style="margin-bottom:12px;">
+          <label style="font-size:11px;color:#9b9b96;font-weight:600;text-transform:uppercase;letter-spacing:0.04em;">Mots sélectionnés pour ce patient</label>
+          <div style="font-size:12px;color:#6b6b66;margin-top:4px;margin-bottom:8px;">Cliquez sur les mots de la banque pour les ajouter / retirer. Les mots sélectionnés apparaissent en vert.</div>
+          <div id="epell-selected-count" style="font-size:13px;font-weight:600;color:#1D9E75;margin-bottom:10px;"></div>
+          <div id="epell-word-bank" style="display:flex;flex-wrap:wrap;gap:6px;max-height:320px;overflow-y:auto;padding:8px;background:#f9f9f6;border-radius:10px;border:1px solid #e0dfd8;"></div>
+        </div>
+      </div>
+
     </div>
 
     <div class="save-bar"><button onclick="saveAllEdits()">Enregistrer le programme</button></div>
@@ -2321,7 +2321,7 @@ async function openEditor(pid,pname,sourceNote){
   var sub=document.getElementById('edit-subtitle');
   if(sub){sub.textContent=sourceNote?'Exercices similaires à '+sourceNote:'';sub.style.display=sourceNote?'block':'none';}
   show('s-edit');
-  switchEditTab('myo');
+  await switchProgrammeTab('actuels');
   document.getElementById('edit-exos-list').innerHTML='<div class="loading">Chargement...</div>';
   var exos=await sb('exercices?patient_id=eq.'+pid+'&order=position');
   var articulationToggle=document.getElementById('edit-articulation-enabled');
@@ -2768,14 +2768,6 @@ function classifierExercice(exo){
   return sousCategorieParId('articulation');
 }
 
-async function showBibliotheque(){
-  show('s-biblio');
-  biblioCategoryActive=null;
-  biblioSubcategoryActive=null;
-  buildBiblioTabs();
-  await loadBiblioContent();
-}
-
 function buildBiblioTabs(){
   var html='';
   BIBLIO_CATEGORIES.forEach(function(category){
@@ -2822,6 +2814,23 @@ async function switchEditTab(tab){
   document.getElementById('edit-section-phonologie').style.display=tab==='phonologie'?'block':'none';
   document.getElementById('edit-section-epell').style.display=tab==='epell'?'block':'none';
   if(tab==='epell') openEpellConfig();
+}
+
+async function switchProgrammeTab(tab){
+  var programmeTabs=['actuels','enregistres','laboratoire','bibliotheque'];
+  if(programmeTabs.indexOf(tab)<0)return;
+  programmeTabs.forEach(function(programmeTab){
+    document.getElementById('programme-tab-'+programmeTab).classList.toggle('active',programmeTab===tab);
+    document.getElementById('programme-panel-'+programmeTab).style.display=programmeTab===tab?'block':'none';
+  });
+  var myoSection=document.getElementById('edit-section-myo');
+  var myoSlot=document.getElementById(tab==='bibliotheque'?'programme-biblio-myo-slot':'programme-actuels-myo-slot');
+  myoSlot.appendChild(myoSection);
+  await switchEditTab('myo');
+  if(tab==='bibliotheque'){
+    buildBiblioTabs();
+    await loadBiblioContent();
+  }
 }
 
 async function saveArticulationProgram(){
