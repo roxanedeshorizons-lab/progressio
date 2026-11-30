@@ -2998,24 +2998,14 @@ async function loadBiblioContent(){
   }
 
   unique.forEach(function(exo){
-    var subcategory=classifierExercice(exo);
+    var patientName=ST.pname||'un patient';
     html+='<div class="biblio-exo">';
-    html+='<div class="biblio-exo-header">';
-    html+='<div>';
-    html+='<div class="biblio-exo-name"><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:'+esc(exo.color||'#888')+';margin-right:6px;vertical-align:middle;"></span>'+esc(exo.name)+'</div>';
-    html+='<div class="biblio-exo-meta">'+esc(exo.dose||'')+(exo.xp?' · '+exo.xp+' '+libellePoints(exo.xp):'')+'</div>';
-    html+='</div>';
-    html+='<select class="biblio-cat-select" aria-label="Sous-catégorie de '+esc(exo.name)+'" onchange="changerCategorie(\''+exo.id+'\',this.value)">';
-    BIBLIO_CATEGORIES.forEach(function(category){
-      html+='<optgroup label="'+category.label+'">';
-      category.subcategories.forEach(function(option){
-        html+='<option value="'+option.id+'"'+(option.id===subcategory.id?' selected':'')+'>'+option.label+'</option>';
-      });
-      html+='</optgroup>';
-    });
-    html+='</select>';
-    html+='</div>';
+    html+='<div class="biblio-exo-name" style="font-size:16px;font-weight:700;"><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:'+esc(exo.color||'#888')+';margin-right:6px;vertical-align:middle;"></span>'+esc(exo.name)+'</div>';
     html+='<div class="biblio-exo-how">'+esc(exo.how||'')+'</div>';
+    html+='<div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">';
+    html+='<button type="button" class="btn-sm primary" onclick="alert(\'Fonctionnalité à venir\')">+ Ajouter à '+esc(patientName)+'</button>';
+    html+='<button type="button" class="btn-sm" onclick="alert(\'Fonctionnalité à venir\')">Enregistrer pour '+esc(patientName)+'</button>';
+    html+='</div>';
     if(exo.image_url){html+='<img src="'+esc(exo.image_url)+'" style="width:100%;max-height:180px;object-fit:contain;background:#f5f4f0;border-radius:8px;margin-top:10px;" />';}
     html+='</div>';
   });
